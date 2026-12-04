@@ -1,0 +1,11 @@
+{
+  "name": "CyberDeck Chat",
+  "short_name": "CyberDeck",
+  "description": "Offline two-person personal chat space",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050b13",
+  "theme_color": "#07111d",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
