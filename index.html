@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111d">
+  <meta name="description" content="An offline, two-person personal chat space.">
+  <title>CyberDeck Chat</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="dark">
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark"><span class="brand-dot"></span><span>CYBERDECK</span></div>
+      <div class="top-actions">
+        <button class="clear-btn" id="exportBtn" title="Export conversation">⇩ <span>EXPORT</span></button>
+        <button class="icon-btn" id="openSettings" aria-label="Open settings" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="identity-rail">
+        <div class="rail-label">CHANNEL</div>
+        <div class="channel-chip"><span class="pulse"></span> LOCAL / 01</div>
+        <div class="rail-divider"></div>
+        <div class="rail-label">PARTICIPANTS</div>
+        <div class="participant" id="railPerson1"><div class="avatar" id="avatar1">P1</div><div><b id="railName1"></b><small>PERSON 01</small></div></div>
+        <div class="participant" id="railPerson2"><div class="avatar alt" id="avatar2">P2</div><div><b id="railName2"></b><small>PERSON 02</small></div></div>
+        <div class="rail-note">This space stays<br>on this device.</div>
+        <div class="rail-bottom"><span class="tiny-led"></span> LOCAL STORAGE ACTIVE</div>
+      </aside>
+
+      <section class="chat-panel">
+        <div class="messages" id="messages" aria-live="polite">
+          <div class="empty-state" id="emptyState"><div class="empty-orbit">✳</div><h2>Your space. Your story.</h2><p>Start the conversation by sending the first message.</p></div>
+        </div>
+        <form class="composer" id="messageForm">
+          <div class="compose-row">
+            <textarea id="messageInput" rows="1" placeholder="Write something..." aria-label="Message"></textarea>
+            <button class="send-btn" type="submit"><span>SEND</span><b>↗</b></button>
+          </div>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="settings-drawer" id="settingsDrawer" aria-hidden="true">
+    <div class="drawer-head"><div><div class="eyebrow">CONTROL DECK</div><h2>Settings</h2></div><button class="icon-btn close-btn" id="closeSettings" aria-label="Close settings">×</button></div>
+    <section class="setting-section">
+      <div class="section-title">APPEARANCE</div>
+      <label class="field-label">Interface theme</label>
+      <div class="theme-switch"><button class="theme-choice active" data-theme-choice="dark">◐ Dark</button><button class="theme-choice" data-theme-choice="light">☼ White</button></div>
+      <label class="field-label" for="dimSlider">Wallpaper shade <output id="dimValue">55%</output></label>
+      <input id="dimSlider" type="range" min="0" max="85" value="55">
+      <label class="field-label">Chat background photo</label>
+      <label class="upload-control">＋ Choose background<input id="wallpaperInput" type="file" accept="image/*"></label>
+      <div class="wallpaper-actions"><button class="subtle-btn" id="removeWallpaper">Remove photo</button><span id="wallpaperStatus">Default background</span></div>
+      <label class="field-label">Chat area background (separate)</label>
+      <label class="upload-control">＋ Choose chat background<input id="chatWallpaperInput" type="file" accept="image/*"></label>
+      <label class="field-label" for="chatDimSlider">Chat background shade <output id="chatDimValue">35%</output></label>
+      <input id="chatDimSlider" type="range" min="0" max="90" value="35">
+      <div class="wallpaper-actions"><button class="subtle-btn" id="removeChatWallpaper">Remove chat background</button><span id="chatWallpaperStatus">Default chat area</span></div>
+    </section>
+    <section class="setting-section">
+      <div class="section-title">PARTICIPANTS</div>
+      <label class="field-label" for="nameOne">Person 01 name</label><input class="text-field" id="nameOne" maxlength="28" value="" placeholder="Enter Person 01 name">
+      <label class="field-label" for="nameTwo">Person 02 name</label><input class="text-field" id="nameTwo" maxlength="28" value="" placeholder="Enter Person 02 name">
+      <div class="profile-upload-row">
+        <label class="upload-control compact">Photo 01<input id="photoOne" type="file" accept="image/*"></label>
+        <label class="upload-control compact">Photo 02<input id="photoTwo" type="file" accept="image/*"></label>
+      </div>
+      <label class="field-label">Next turn</label>
+      <div class="turn-select"><button id="turnOneBtn" class="active">Person 01</button><button id="turnTwoBtn">Person 02</button></div>
+      <p class="help-text">After each sent message, the turn switches automatically. You can change it here anytime.</p>
+    </section>
+    <section class="setting-section">
+      <div class="section-title">DATA</div>
+      <p class="help-text">Messages and uploaded images are stored in this browser on this device. Nothing is sent to a server.</p>
+      <button class="danger-btn" id="clearChat">Clear all messages</button>
+    </section>
+    <div class="drawer-foot">CYBERDECK CHAT <span>V1.0 · OFFLINE PWA</span></div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
