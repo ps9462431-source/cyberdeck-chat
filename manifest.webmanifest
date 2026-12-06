@@ -1,6 +1,7 @@
 {
-  "name": "CyberDeck Chat",
-  "short_name": "CyberDeck",
+  "name": "Priyanshu Study Timer",
+  "short_name": "Study Timer"
+}
   "description": "Offline two-person personal chat space",
   "start_url": "./",
   "scope": "./",
